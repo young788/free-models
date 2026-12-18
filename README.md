@@ -11,6 +11,13 @@ A model counts as free only when **every** published price (prompt, completion, 
 Requires Python 3.10+. No dependencies.
 
 ```bash
+pip install git+https://github.com/young788/free-models
+free-models
+```
+
+Or from a checkout:
+
+```bash
 python3 -m free_models
 ```
 

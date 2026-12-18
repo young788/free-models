@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "free-models"
+version = "0.1.0"
+description = "List LLM models that are currently free on OpenRouter, from the public catalog. No API key needed."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+free-models = "free_models.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["free_models*"]
