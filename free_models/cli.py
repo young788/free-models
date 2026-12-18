@@ -24,6 +24,9 @@ def fetch_catalog(url: str = CATALOG_URL, timeout: float = 30.0) -> list[dict]:
 
 def is_free(model: dict) -> bool:
     pricing = model.get("pricing") or {}
+    # Missing pricing is unknown, not free: require the two core prices.
+    if pricing.get("prompt") is None or pricing.get("completion") is None:
+        return False
     for field in PRICE_FIELDS:
         value = pricing.get(field)
         if value is None:
