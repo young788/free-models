@@ -29,6 +29,12 @@ def test_is_free_requires_all_prices_zero():
     assert not is_free(PAID)
 
 
+def test_is_free_treats_missing_pricing_as_unknown():
+    assert not is_free({"id": "acme/no-pricing"})
+    assert not is_free({"id": "acme/empty", "pricing": {}})
+    assert not is_free({"id": "acme/half", "pricing": {"prompt": "0"}})
+
+
 def test_supports_tools():
     assert supports_tools(FREE)
     assert not supports_tools(SMALL_FREE)
